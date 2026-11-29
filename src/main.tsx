@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { iniciarAnalitica } from './analitica';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/figtree';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -12,3 +13,6 @@ createRoot(document.getElementById('raiz')!).render(
     <App />
   </StrictMode>,
 );
+
+
+iniciarAnalitica();

@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { evento } from '../analitica';
 import { CONTACTO, CONTACTO_CONFIGURADO } from '../config';
 
 // Sin servidor propio: el formulario arma un correo con los datos y lo abre en el programa de correo del visitante.
@@ -9,6 +10,7 @@ export default function Contacto() {
 
   function enviar(ev: FormEvent) {
     ev.preventDefault();
+    evento('generate_lead', { formulario: 'demo' }); // solo el evento: no se envían los datos que escribió la persona
     if (!CONTACTO_CONFIGURADO) {
       setAviso('El correo de contacto aún no está configurado en este sitio.');
       return;
